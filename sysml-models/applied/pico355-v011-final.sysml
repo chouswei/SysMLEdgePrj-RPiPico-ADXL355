@@ -84,7 +84,7 @@ package Pico355Link {
     part def FifoDrain {
         doc /* ADXL355 FIFO drain on SPI0 by RP2040 DMA. FIFO capacity 96 entries = 32 XYZ sets (no-OS README.rst:92).
              * Whole sets only. One CS-low window of 1 + entries x 3 bytes: TX repeats the FIFO_DATA read byte 0x23,
-             * the first received byte is a dummy. Shipped in v0.1.1 (PR #7), verified on RPi Pico + ADXL355B over COM5 at 4 kHz. */
+             * the first received byte is a dummy. Shipped in v0.1.1 (PR #7). */
         attribute fifoCapacityEntries : Natural = 96;
         attribute entriesPerSample : Natural = 3;
         attribute fifoDataReadByte : Natural = 35;
@@ -225,7 +225,8 @@ package Pico355HmiGui {
 package Pico355V011Status {
     private import ScalarValues::*;
 
-    doc /* Release status of v0.1.1. Merged PRs #7, #8, #9, verified on hardware. */
+    doc /* Release status of v0.1.1. Merged PRs #7, #8, #9. Not run on hardware (owner confirmed 2026-12-09).
+         * Evidence: host tests only, firmware/tests/ and hmi/tests/. */
 
     part def ReleaseStatus {
         attribute version : String;
@@ -237,19 +238,19 @@ package Pico355V011Status {
 
     part firmwareRelease : ReleaseStatus {
         doc /* PR #7: DMA FIFO drain, 48-entry watermark, DRDY GP22 poll, CMD_GET_STATUS 0x04 / RESP_STATUS 0x03.
-             * Flashed and verified at 4 kHz. */
+             * Not run on hardware (owner, 2026-12-09); host tests only. */
         attribute :>> version = "0.1.1";
-        attribute :>> hardwareVerified = true;
-        attribute :>> verifiedOn = "RPi Pico + ADXL355B, COM5, 4 kHz";
+        attribute :>> hardwareVerified;
+        attribute :>> verifiedOn;
         attribute :>> artifact = "pico355_fw.uf2";
         attribute :>> artifactSha256Prefix = "a8efe924";
     }
 
     part hmiRelease : ReleaseStatus {
-        doc /* PR #8 native GUI and HDF5 logging, PR #9 single-colour oscilloscope trace. Verified running live on hardware. */
+        doc /* PR #8 native GUI and HDF5 logging, PR #9 single-colour oscilloscope trace. Not run on hardware (owner, 2026-12-09); host tests only. */
         attribute :>> version = "0.1.1";
-        attribute :>> hardwareVerified = true;
-        attribute :>> verifiedOn = "RPi Pico + ADXL355B, COM5, live";
+        attribute :>> hardwareVerified;
+        attribute :>> verifiedOn;
         attribute :>> artifact = "pico355-hmi.exe";
         attribute :>> artifactSha256Prefix = "d565fa36";
     }
